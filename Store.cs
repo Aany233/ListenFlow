@@ -36,6 +36,23 @@ sealed class Store : IDisposable {
     public void Save(string data){Query("INSERT OR REPLACE INTO library VALUES('current',?)",data);}
     public string Read(){return Query("SELECT data FROM library WHERE id='current'");}
     public string Previous(){return Query("SELECT data FROM library WHERE id!='current' ORDER BY id DESC LIMIT 1");}
+    // Include recycled tasks, full exam recordings and every retained restore point.
+    public System.Collections.Generic.HashSet<string> AudioReferences(){
+        var refs=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        IntPtr st;
+        const string sql="SELECT data FROM library";
+        Check(sqlite3_prepare16_v2(db,sql,-1,out st,IntPtr.Zero));
+        try{
+            int result;
+            while((result=sqlite3_step(st))==100){
+                string raw=Marshal.PtrToStringUni(sqlite3_column_text16(st,0));
+                foreach(System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(raw,
+                    @"[0-9a-fA-F]{32}\.[a-zA-Z0-9]+"))refs.Add(m.Value);
+            }
+            if(result!=101)Check(result);
+            return refs;
+        }finally{sqlite3_finalize(st);}
+    }
     public void Dispose(){if(db!=IntPtr.Zero)sqlite3_close(db);db=IntPtr.Zero;}
 }
 

@@ -81,3 +81,19 @@ dialog:has(.aboutLF){width:min(435px,92vw);padding:14px 22px 22px}
 .creditSheet b{font-weight:500;overflow-wrap:anywhere}
 #copyStatus{margin:9px 0 21px}
 .lfCopyright{letter-spacing:.1px}
+
+.diskCard{background:var(--side);border-radius:15px;padding:16px 18px;display:grid;gap:7px}
+.diskCard svg,#diskStatus{color:var(--blue)}
+.diskCard strong{font-size:21px;letter-spacing:-.02em}
+.diskCard span{font-size:15px;color:var(--sub)}
+.diskPath{overflow-wrap:anywhere;color:var(--sub);font-size:15px;line-height:1.55;user-select:text}
+dialog:has(.diskRows){width:min(690px,92vw)}
+.diskSheet{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.diskSheet h2,.diskSheet p{margin:0}
+.diskRows{max-height:44vh;overflow:auto;border-block:1px solid var(--edge)}
+.diskRow{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 4px;overflow-wrap:anywhere}
+.diskRow+.diskRow{border-top:1px solid var(--edge)}
+.diskRow small{margin-top:4px;font-variant-numeric:tabular-nums}
+.diskRow .row{gap:4px}
+.diskSheet progress{width:100%;accent-color:var(--blue)}
+#diskStatus:empty{display:none}

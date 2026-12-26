@@ -118,5 +118,5 @@ async function acquire(id,mode){
    errors.set(id,problems.join('\n')+'\n'+next)
   }
  }catch(e){errors.set(id,e.message)}
- finally{clearInterval(timer);busy.delete(id);refreshPaper(id)}
+ finally{clearInterval(timer);busy.delete(id);refreshPaper(id);if(page==='settings')refreshStorage()}
 }

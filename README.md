@@ -25,14 +25,15 @@ ListenFlow 将音频播放、逐句听写和原文核对放在同一个窗口里
 
 ## 从一段 37 秒的对话开始
 
-双击 `ListenFlow-4.0-Alpha3.2.exe`，在首页打开 [A Greener Campus](ui/sample.wav)。这段示例自带录音和原文，断网也能练。想先看操作演示，按 **F1 → 快速上手**。
+双击 `ListenFlow-4.0-Alpha3.3.exe`，在首页打开 [A Greener Campus](ui/sample.wav)。这段示例自带录音和原文，断网也能练。想先看操作演示，按 **F1 → 快速上手**。
 
 - **备考六级**　进入「训练资料库 → CET-6 真题」。8 套试卷共 56 篇，可在线获取材料，也可以关联本地录音。只想练第二篇长对话时，直接选篇即可。每篇单独保存进度。
+- **管理录音**　在「设置 → 音频存储」查看空间、更换目录或按名称导出。真题详情页的「…」也能导出整套音频。
 - **用自己的材料**　点「新建训练」，选择本地文件或粘贴音频直链。有录音就能开始听写，原文可以等到核对时再补。
 
 内置示例带有逐句时间戳，可以点击错句直接重听。练习六级真题或自己的录音时，可以手动设置 A/B 两个点，循环听选中的片段。
 
-**Windows 10 / 11 x64** · 4.0 Alpha 3.2 · [查看完整使用指南](GUIDE.md)
+**Windows 10 / 11 x64** · 4.0 Alpha 3.3 · [查看完整使用指南](GUIDE.md)
 
 <details>
 <summary><strong>跟着内置示例走一遍「通听 → 精听 → 修正」</strong></summary>
@@ -86,10 +87,10 @@ ListenFlow 将音频播放、逐句听写和原文核对放在同一个窗口里
 
 ```powershell
 .\build.ps1 -Sdk "C:\SDK\Microsoft.Web.WebView2"
-.\ListenFlow-4.0-Alpha3.2.exe --selftest
+.\ListenFlow-4.0-Alpha3.3.exe --selftest
 ```
 
-自测使用独立临时资料库。前端测试依赖 Node.js、Playwright 和 Chrome，可运行 `node verify.cjs`、`node verify-cet.cjs` 和 `node verify-transfer.cjs`。下载与模型测试使用模拟响应。
+自测使用独立临时资料库，覆盖音频迁移与回退、导出、快照保护、未关联文件清理和迁移后播放。前端测试依赖 Node.js、Playwright 和 Chrome，可运行 `node verify.cjs`、`node verify-cet.cjs` 和 `node verify-transfer.cjs`。下载与模型测试使用模拟响应。
 
 </details>
 

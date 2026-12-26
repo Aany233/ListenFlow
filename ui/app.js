@@ -17,6 +17,7 @@ function call(op,data='',more={}){
  })
 }
 chrome.webview.addEventListener('message',({data:r})=>{
+ if(r.storageProgress!=null){storageProgress(r.storageProgress,r.total);return}
  if(r.transfer){progressEvent(r);return}
  const p=pending.get(r.id);if(!p)return;pending.delete(r.id)
  if(r.error)p.reject(Error(r.error));else p.resolve(r.value)
@@ -35,6 +36,7 @@ async function flush(force=false){
  try{
   await call('save',JSON.stringify(db))
   if(rev===revision){dirty=window.unsaved=false;if($('#saved'))$('#saved').innerHTML=icon('check',16)+' 已自动保存'}
+  return rev===revision
  }catch(e){toast('未保存 · '+e.message);if($('#saved'))$('#saved').textContent='保存失败'}
 }
 function list(){return db.tasks.filter(t=>!t.deleted).sort((a,b)=>b.updated-a.updated)}

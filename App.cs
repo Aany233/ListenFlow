@@ -17,9 +17,9 @@ using Microsoft.Web.WebView2.Core;
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly:AssemblyTitle("ListenFlow")]
 [assembly:AssemblyProduct("ListenFlow")]
-[assembly:AssemblyVersion("4.0.0.5")]
-[assembly:AssemblyFileVersion("4.0.3.2")]
-[assembly:AssemblyInformationalVersion("4.0 Alpha 3.2")]
+[assembly:AssemblyVersion("4.0.0.6")]
+[assembly:AssemblyFileVersion("4.0.3.3")]
+[assembly:AssemblyInformationalVersion("4.0 Alpha 3.3")]
 [assembly:AssemblyCompany("Aany")]
 [assembly:AssemblyCopyright("Copyright © 2026 Aany")]
 [assembly:AssemblyDescription("Designed and developed by Aany · ande_yang@sjtu.edu.cn")]
@@ -46,8 +46,9 @@ class Launch {
                     return null;
                 };
                 Root=Test?Path.Combine(Path.GetTempPath(),"ListenFlowTest"+Guid.NewGuid().ToString("N")):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ListenFlow");
-                Assets=Path.Combine(Root,"Interface4");Media=Path.Combine(Root,"Audio");
-                Directory.CreateDirectory(Media);Directory.CreateDirectory(Assets);
+                Assets=Path.Combine(Root,"Interface4");
+                Directory.CreateDirectory(Assets);
+                Media=Shell.LoadLocation();
                 if(Test)Directory.SetCurrentDirectory(Root);
                 foreach(string n in typeof(Launch).Assembly.GetManifestResourceNames()){
                     if(n.EndsWith(".dll")&&n!="WebView2Loader.dll")continue;
@@ -81,6 +82,7 @@ partial class Shell:Form {
         view.Dock=DockStyle.Fill;Controls.Add(view);Shown+=Init;
         FormClosing+=async(s,e)=>{
             if(closing||Launch.Test||view.CoreWebView2==null)return;
+            if(storageBusy){e.Cancel=true;return;}
             e.Cancel=true;
             try{
                 await view.ExecuteScriptAsync("window.flush && flush(true)");
@@ -124,7 +126,7 @@ partial class Shell:Form {
             w.Settings.AreBrowserAcceleratorKeysEnabled=false;w.Settings.IsStatusBarEnabled=false;
             w.Settings.IsPasswordAutosaveEnabled=false;w.Settings.IsGeneralAutofillEnabled=false;
             w.SetVirtualHostNameToFolderMapping("app.listenflow.test",Launch.Assets,CoreWebView2HostResourceAccessKind.Deny);
-            w.SetVirtualHostNameToFolderMapping("audio.listenflow.test",Launch.Media,CoreWebView2HostResourceAccessKind.Allow);
+            MapAudio(Launch.Media);
             w.NavigationStarting+=(o,a)=>{a.Cancel=a.Uri!=Page;};
             w.NewWindowRequested+=(o,a)=>a.Handled=true;
             w.PermissionRequested+=(o,a)=>a.State=CoreWebView2PermissionState.Deny;
@@ -165,6 +167,7 @@ partial class Shell:Form {
         await view.ExecuteScriptAsync("$('#scale').value='100';$('#scale').onchange()");
     }
     async void CheckWindow(object sender,CoreWebView2NavigationCompletedEventArgs e){
+        view.CoreWebView2.NavigationCompleted-=CheckWindow;
         try{
             await Task.Delay(1100);
             Origin("202506-1","link");
@@ -204,6 +207,7 @@ partial class Shell:Form {
             var test=await view.ExecuteScriptAsync("[loaded,task.part,task.duration,Math.round(audio.currentTime),window.failures.length]");
             if(test!="[true,2,4,8,0]")throw new Exception("Paper playback failed "+test);
             File.AppendAllText("test-result.txt"," Archive + WebView segment "+test+" PASS");
+            await TestAudioStorage(local,newFile);
         }catch(Exception ex){Launch.Error(ex);}
         Close();
     }
@@ -221,7 +225,16 @@ partial class Shell:Form {
         try{
             var msg=json.Deserialize<Dictionary<string,object>>(ev.WebMessageAsJson);
             id=Field(msg,"id");string op=Field(msg,"op"),data=Field(msg,"data");
+            bool media=op=="audio"||op=="paperAudio"||op=="packSave"||op=="packOpen";
+            if(media||op=="hasMedia"){
+                if(storageBusy)throw new IOException("请等待音频管理操作完成。");
+                RequireAudio();
+            }
+            if(media)mediaUsers++;
+            try{
             switch(op){
+            case "storageInfo":case "storageOpen":case "storageMove":case "storageReset":case "storageClean":case "storageExport":
+                value=await StorageCommand(op,data,msg);break;
             case "load":value=store.Read();break;
             case "scale":
                 int percent;
@@ -255,6 +268,7 @@ partial class Shell:Form {
                 }break;
             default:throw new Exception("未知操作。");
             }
+            }finally{if(media)mediaUsers--;}
         }catch(OperationCanceledException){error="请求已取消或超过 60 秒，请稍后重试。";}
         catch(HttpRequestException){error="无法连接模型接口，请检查网络和地址。";}
         catch(Exception ex){error=ex.Message;}

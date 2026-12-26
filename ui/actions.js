@@ -73,7 +73,7 @@ function settings(){
  </section><section><h2>AI 分析</h2>${field('endpoint','接口地址',db.url)}${field('model','模型名称',db.model)}${field('key','API Key','','留空保留该接口的已存密钥','password')}
  <small id="keyState"></small><small>按接口地址保存在 Windows 凭据管理器中。点击 AI 提取时才会将听写稿和原文发送到所选接口。请只使用可信地址。</small>
  <div class="row">${btn('savePrefs','保存设置','primary')+btn('clearKey','清空当前接口密钥','quiet')}</div>
- </section></div><div class="prefsCol"><section><h2>资料与备份</h2><small>旧版 JSON 可直接导入。导出内容包含训练任务、音频链接与生词，排除 API 设置和音频文件。</small>
+ </section></div><div class="prefsCol"><section id="storagePanel" aria-label="音频存储"><h2>音频存储</h2><small>正在读取…</small></section><section><h2>资料与备份</h2><small>旧版 JSON 可直接导入。导出内容包含训练任务、音频链接与生词，排除 API 设置和音频文件。</small>
  <div class="row wrap">${btn('import','导入备份','soft')+btn('export','导出备份','soft')+btn('restore','读取最近快照','quiet')}</div>
  </section><section><h2>快捷键</h2>
  <dl class="shortcuts">
@@ -81,13 +81,14 @@ function settings(){
  <div><dt>提交当前句</dt><dd>Enter</dd></div><div><dt>输入换行</dt><dd>Shift + Enter</dd></div>
  <div><dt>使用指南</dt><dd>F1</dd></div><div><dt>专注模式</dt><dd>F11</dd></div><div><dt>立即保存</dt><dd>Ctrl + S</dd></div>
  </dl></section>
- ${btn('helpAbout','ListenFlow 4.0 · Alpha 3.2','quiet','','关于 ListenFlow')}</div></div>`
+ ${btn('helpAbout','ListenFlow 4.0 · Alpha 3.3','quiet','','关于 ListenFlow')}</div></div>`
  $('#scale').value=String(db.uiScale||100)
  $('#scale').onchange=async()=>{
   db.uiScale=Number(value('scale'))
   changed(null)
   await Promise.all([call('scale',String(db.uiScale)),flush()])
  }
+ refreshStorage()
  $('#mode').value=db.mode
  $('#endpoint').onchange=keyState;keyState()
 }
@@ -117,6 +118,8 @@ function addWord(v){
  db.words.unshift({...v});changed(null);toast('已加入生词本');if(page==='book')book()
 }
 async function action(a,v){
+ if(audioManaging)return
+ if(a.startsWith('storage'))return audioAction(a,v)
  if(a.startsWith('help'))return helpAction(a,v)
  if(!['play','rew','fwd','loop'].includes(a))$('#tip')?.remove()
  if(tour&& !['play','rew','fwd','loop','replay','submit','collect','undo'].includes(a))return
@@ -209,5 +212,7 @@ async function boot(){
  const d=raw?JSON.parse(raw):startData()
  if(d.schema!==4||!Array.isArray(d.tasks))throw Error('资料库版本不兼容')
  db=d;db.papers??={};db.tips??={};await call('scale',String(db.uiScale||100));audio.volume=db.volume??.8;nav();render();if(!raw)changed(null);if(!db.guide3)welcome()
+ const moved=sessionStorage.getItem('storageNotice')
+ if(moved){sessionStorage.removeItem('storageNotice');go('settings');toast(moved)}
 }
 boot().catch(e=>{main.textContent='无法打开资料库。'+e.message;window.failures.push(e.message)})

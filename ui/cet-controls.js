@@ -71,7 +71,7 @@ async function cetAction(a,v){
    if(r.source&&page==='lib'&&selectedPaper===id&&!dialog.open&&!tour)await cetAction(after,index)
    break
   }
-  case 'cetMore':refreshPaper(id);modal('试卷与材料',`<div class="helpList">${btn('cetPage','查看音频来源 ↗','','url')+btn('cetPage','备用音频来源 ↗','','mirrorPage')+btn('cetPage','查看原文来源 ↗','','text')+btn('cetTextOnly','仅获取缺少的原文')+btn('cetPaste','粘贴整套原文')+btn('cetPackOut','导出离线资源包')}</div><small>资源包只含本套音频、分段和原文，不含听写记录、个人设置或密钥。请仅打包有权使用的材料。</small>`);break
+  case 'cetMore':refreshPaper(id);modal('试卷与材料',`<div class="helpList">${btn('cetPage','查看音频来源 ↗','','url')+btn('cetPage','备用音频来源 ↗','','mirrorPage')+btn('cetPage','查看原文来源 ↗','','text')+btn('cetTextOnly','仅获取缺少的原文')+btn('cetPaste','粘贴整套原文')+(r.source?btn('storagePaper','导出整套音频', '',id):'')+btn('cetPackOut','导出离线资源包')}</div><small>资源包只含本套音频、分段和原文，不含听写记录、个人设置或密钥。请仅打包有权使用的材料。</small>`);break
   case 'cetPage':dialog.close();refreshPaper(id);await call('page',id,{kind:v});break
   case 'cetPackOut':{
    dialog.close();if(!r.source)throw Error('请先关联本套音频。')

@@ -13,7 +13,7 @@ function showAbout(){
   <div class="end">${btn('close',icon('close',18),'plain','','关闭')}</div>
   <img src="logo.png" alt="" width="70" height="70">
   <h2 id="aboutHeading">ListenFlow</h2>
-  <small>4.0 Alpha 3.2　·　Windows x64</small>
+  <small>4.0 Alpha 3.3　·　Windows x64</small>
   <p>英语精听与听写训练</p>
   <div class="creditSheet">
    <div><span>设计与开发</span><strong>${esc(c.author)}</strong></div>
