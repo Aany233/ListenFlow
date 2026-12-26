@@ -67,7 +67,7 @@ ListenFlow 将音频播放、逐句听写和原文核对放在同一个窗口里
 <details>
 <summary><strong>运行环境、隐私与数据保存</strong></summary>
 
-双击 Windows 预览版 EXE 打开，运行环境需要 .NET Framework 4.8、系统 SQLite 与 Edge WebView2 运行时。当前预览版未进行代码签名。按 F1 可查看帮助或重播快速上手。
+双击 Windows 预览版 EXE 打开，运行环境需要 .NET Framework 4.8、系统 SQLite 与 Edge WebView2 运行时。按 F1 可查看帮助或重播快速上手。
 
 - 基础听写和对照可以离线使用。训练记录保存在本机，模型密钥由 Windows 凭据管理器保存。
 - 请求真题时会访问资料来源网站。使用在线音频链接时，播放器会直接连接相应地址。
@@ -100,5 +100,7 @@ ListenFlow 将音频播放、逐句听写和原文核对放在同一个窗口里
 Copyright © 2026 Aany
 
 ListenFlow 是个人作品，当前版本未采用开源许可证。如需在其他项目中使用代码、分发修改版或讨论合作，请联系作者。平台条款及法律另有规定的情形除外。
+
+当前版本为个人开发的免费预览版，尚未进行数字签名。首次运行时，Windows 可能提示“未知发布者”，请通过本项目的 GitHub Releases 页面下载并核实文件来源。
 
 第三方组件、试题和录音的权利归各自权利人所有。仓库不含六级真题音频或整套原文。详见 [第三方说明](THIRD_PARTY_NOTICES.md)。
