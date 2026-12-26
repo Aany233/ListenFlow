@@ -1,0 +1,83 @@
+.bottomNav{display:flex;align-items:center;margin-top:auto;gap:4px}
+.bottomNav .settings{flex:1;min-width:0;margin:0}
+.fold .bottomNav{flex-direction:column}
+.helpIcon span{font:600 15px/19px 'Segoe UI';border:1.6px solid currentColor;width:22px;height:22px;border-radius:50%;color:var(--sub)}
+#helpPop,#guideBox,#tip{position:fixed;z-index:43;border:1px solid var(--edge);border-radius:18px;background:var(--paper);box-shadow:0 12px 50px #192e501c,0 2px 10px #192e500d}
+#helpPop{width:262px;padding:10px;max-height:78vh;overflow:auto}
+.helpList{display:grid;gap:2px}
+.helpList button{justify-content:space-between;padding:10px 14px;font-size:16px}
+.helpList button svg{color:var(--sub)}
+.helpList small{margin:5px 14px}
+.welcome{text-align:center;padding:12px 7px}
+.welcome h2{margin-top:16px}
+.welcome p,.info p,#guideBox p{color:var(--sub);line-height:1.7;margin:12px 0 22px}
+.welcome small{display:block;margin-top:22px}
+.info details{padding:12px 0;border-bottom:1px solid var(--edge)}
+.info summary{cursor:pointer}
+#guideBox{width:min(386px,88vw);padding:14px 22px 20px;max-height:70vh;overflow:auto}
+#guideBox h2{font-size:21px}
+#guideBox p{margin-bottom:14px}
+.tourMark{outline:2px solid var(--blue);outline-offset:-2px;border-radius:12px}
+#tip{right:26px;bottom:20px;padding:6px 9px 6px 18px;display:flex;align-items:center;max-width:min(620px,90vw);gap:4px;font-size:15px}
+#toast{z-index:46}
+.libTabs{display:flex;width:fit-content;margin:0 0 24px;max-width:100%;overflow:auto}
+.libTabs button{font-size:16px;padding:8px clamp(13px,1.6vw,30px)}
+.ctFilters{display:grid;grid-template-columns:minmax(0,1fr) 172px 155px;gap:12px;margin-bottom:16px}
+.paperRow,.paperLink,.partRow,.ctAssets{display:flex;align-items:center;gap:clamp(8px,1.15vw,22px);min-width:0}
+.paperLink{flex:1;justify-content:flex-start;text-align:left;padding:13px 10px 13px 4px}
+.paperRow,.partRow{border-bottom:1px solid var(--edge);padding-block:6px}
+.partRow{padding:14px 0}
+.ctTitle{flex:1;min-width:0}
+.ctTitle strong,.ctAssets strong{display:block;font-size:1.08em;font-weight:600}
+.ctTitle small,.ctAssets small{display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stamp{display:flex;align-items:center;justify-content:center;flex-direction:column;font:600 13px/1.08 'Segoe UI';letter-spacing:1px;padding:8px;width:53px;border-radius:14px;background:var(--side);color:var(--sub)}
+.stamp b{font-size:21px;color:var(--blue)}
+.progress7{width:clamp(104px,13vw,200px)}
+.progress7 i{display:block;height:5px;border-radius:8px;margin-top:7px;background:linear-gradient(to right,var(--blue) var(--pct),var(--chip) var(--pct))}
+.pin{color:var(--sub)}
+.pin.pinned,.pin:hover{color:var(--blue)}
+.pinned svg{fill:currentColor}
+.ctBack{margin-bottom:12px}
+.ctBack>.link{padding-left:0}
+.ctAssets{justify-content:space-between;background:var(--side);padding:20px 23px;border-radius:17px;flex-wrap:wrap}
+.ctAssets>div:first-child{min-width:0;max-width:100%}
+.ctSub{margin-top:26px;padding-bottom:8px}
+.ctState{min-width:85px;text-align:right}
+.audition{border:1px solid var(--edge);width:42px;height:42px;border-radius:50%;color:var(--blue)}
+.audition:hover{background:var(--tint);border-color:transparent}
+.credit,.ctError{display:block;margin-top:20px;color:var(--sub);font-size:15px;line-height:1.75}
+.ctError{color:#bc5a1c;background:#f78b2312;padding:12px 16px;border-radius:12px}
+body[data-theme=dark] .ctError{color:#ffbb73}
+@media(max-width:1000px){.ctFilters{grid-template-columns:1fr 148px 128px}.ctState{display:none}.progress7{width:104px}.paperLink{padding-left:0}.ctAssets{padding:16px}.partRow{gap:7px}.ctTitle strong{font-size:16px}}
+@media(max-width:800px){.ctFilters{grid-template-columns:1fr 1fr}.ctFilters input{grid-column:span 2}.progress7,.stamp{display:none}.libTabs button{padding-inline:9px;font-size:14px}.partRow .soft{padding-inline:8px}.partRow small{font-size:13px}.paperRow{gap:0}.partRow{flex-wrap:wrap}}
+
+#tip{pointer-events:none;bottom:76px}#tip button{pointer-events:auto}#tip[data-where=work]{top:88px;bottom:auto;right:25px;max-width:min(440px,46vw)}.focus #tip{display:none}
+
+#transferState{padding:2px 22px 16px;background:var(--side);border-radius:0 0 17px 17px;margin-top:-13px}
+.netLine{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;align-items:baseline;padding:12px 0 6px;color:var(--sub);font-size:.93em}
+.netLine b{color:var(--fg);font-weight:600}.netLine span{text-align:right;font-variant-numeric:tabular-nums}
+.netLine progress,.netLine small{grid-column:1/-1;width:100%;margin:0}
+.netLine progress{height:6px;appearance:none;color:var(--blue);accent-color:var(--blue);border:0;border-radius:6px;overflow:hidden}
+.netLine progress::-webkit-progress-bar{background:var(--edge);border-radius:6px}
+.netLine progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
+.netLine progress:indeterminate{appearance:auto}
+#transferClock{font-variant-numeric:tabular-nums;color:var(--sub)}
+.ctError>div:first-child{white-space:pre-line}
+.ctError .link{padding-inline:0;margin-right:16px}
+@media(max-width:1050px){.netLine{grid-template-columns:1fr}.netLine span{text-align:left}}
+
+dialog:has(.aboutLF){width:min(435px,92vw);padding:14px 22px 22px}
+.aboutLF{text-align:center}
+.aboutLF>.end{margin-right:-7px}
+.aboutLF>img{display:block;margin:0 auto 12px}
+.aboutLF h2{font:650 28px/1.3 "Segoe UI Variable","Segoe UI",sans-serif;letter-spacing:-.7px}
+.aboutLF>small{display:block;font-size:14px;line-height:1.6;color:var(--sub)}
+.aboutLF p{margin:15px 0 21px}
+.creditSheet{padding:0 16px;border-radius:15px;background:var(--side);font-size:16px}
+.creditSheet>div{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:49px;flex-wrap:wrap;text-align:left;padding-block:7px}
+.creditSheet>div+div{border-top:1px solid var(--edge)}
+.creditSheet>div>span{color:var(--sub)}
+.creditSheet .link{padding:3px 0;white-space:normal;overflow-wrap:anywhere;user-select:text;max-width:100%}
+.creditSheet b{font-weight:500;overflow-wrap:anywhere}
+#copyStatus{margin:9px 0 21px}
+.lfCopyright{letter-spacing:.1px}
